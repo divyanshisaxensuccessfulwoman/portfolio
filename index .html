@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divyanshi Saxena — ECE Engineer / AI &amp; ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0E14;
+    --panel: #10141D;
+    --panel-alt: #151B26;
+    --border: #232A3A;
+    --text: #E7EAF0;
+    --text-dim: #8B93A7;
+    --text-faint: #545D72;
+    --accent: #6EE7B7;
+    --accent-dim: #3D8F70;
+    --accent-2: #7C9EFF;
+    --amber: #F5B461;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#08110D;}
+
+  /* background circuit texture */
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.25;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--text);}
+  .nav-logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-dim);
+    transition:color .2s ease;position:relative;
+  }
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links .n{color:var(--text-faint);margin-right:4px;}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:170px 0 100px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:start;
+  }
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero-photo{
+    width:88px;height:88px;border-radius:50%;
+    padding:3px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    margin-bottom:26px;
+  }
+  .hero-photo img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;
+    display:block;border:3px solid var(--bg);
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);
+    display:flex;align-items:center;gap:8px;margin-bottom:22px;letter-spacing:0.02em;
+  }
+  .eyebrow::before{
+    content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 3px rgba(110,231,183,0.15);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  .hero h1{
+    font-size:clamp(38px,6vw,60px);
+    font-weight:700;
+    line-height:1.05;
+    margin-bottom:18px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.lede{
+    font-size:17px;color:var(--text-dim);max-width:480px;margin-bottom:32px;
+  }
+  .trait-bars{margin-bottom:32px;max-width:420px;}
+  .trait-row{display:grid;grid-template-columns:130px 1fr 38px;align-items:center;gap:12px;margin-bottom:10px;}
+  .trait-name{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-dim);white-space:nowrap;}
+  .trait-track{height:6px;border-radius:3px;background:var(--panel-alt);border:1px solid var(--border);overflow:hidden;}
+  .trait-fill{height:100%;border-radius:3px;background:linear-gradient(90deg, var(--accent-dim), var(--accent));}
+  .trait-pct{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);text-align:right;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;
+    padding:12px 20px;border-radius:6px;border:1px solid var(--border);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--accent);color:#08150F;border-color:var(--accent);font-weight:600;}
+  .btn-primary:hover{background:#8ff0c4;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2);}
+
+  /* rotating stat panel */
+  .stat-panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+    padding:40px 36px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    min-height:280px;justify-content:center;
+  }
+  .stat-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:22px;
+  }
+  .stat-value{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(48px,7vw,68px);line-height:1;color:var(--text);
+    margin-bottom:14px;transition:opacity .35s ease, transform .35s ease;
+  }
+  .stat-value .suffix{color:var(--accent);font-size:0.55em;margin-left:2px;}
+  .stat-label{font-size:16px;font-weight:600;margin-bottom:6px;transition:opacity .35s ease;}
+  .stat-sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);transition:opacity .35s ease;}
+  .stat-fade{opacity:0;transform:translateY(6px);}
+  .stat-dots{display:flex;gap:8px;margin-top:28px;}
+  .stat-dots span{width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .3s ease, transform .3s ease;}
+  .stat-dots span.active{background:var(--accent);transform:scale(1.3);}
+
+  /* SECTIONS */
+  section{padding:90px 0;border-top:1px solid var(--border);position:relative;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:48px;}
+  .sec-num{font-family:'JetBrains Mono',monospace;color:var(--text-faint);font-size:13px;}
+  .sec-head h2{font-size:28px;font-weight:600;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--text-dim);margin-bottom:16px;font-size:15.5px;}
+  .about-grid strong{color:var(--text);font-weight:600;}
+  .fact-list{list-style:none;font-family:'JetBrains Mono',monospace;font-size:13px;}
+  .fact-list li{
+    display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);
+    color:var(--text-dim);
+  }
+  .fact-list li span:first-child{color:var(--text-faint);}
+  .fact-list li span:last-child{color:var(--text);text-align:right;}
+
+  /* EXPERIENCE — commit log style */
+  .commit{
+    display:grid;grid-template-columns:110px 1fr;gap:20px;
+    padding:22px 0;border-bottom:1px solid var(--border);
+  }
+  .commit:last-child{border-bottom:none;}
+  .commit-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);padding-top:3px;}
+  .commit-hash{color:var(--accent-2);}
+  .commit-role{font-size:17px;font-weight:600;margin-bottom:2px;font-family:'Space Grotesk',sans-serif;}
+  .commit-org{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);margin-bottom:10px;}
+  .commit-body{color:var(--text-dim);font-size:14.5px;max-width:640px;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media (max-width:800px){.proj-grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:26px;transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--accent-dim);transform:translateY(-3px);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+  .card h3{font-size:19px;font-weight:600;}
+  .card-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-2);border:1px solid var(--border);padding:5px 10px;border-radius:5px;}
+  .card-link:hover{border-color:var(--accent-2);}
+  .card p{color:var(--text-dim);font-size:14.5px;margin-bottom:16px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);border:1px solid var(--border);padding:4px 9px;border-radius:4px;}
+  .stat-strip{display:flex;gap:18px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);}
+  .stat-strip div{font-family:'JetBrains Mono',monospace;}
+  .stat-num{color:var(--accent);font-size:16px;font-weight:600;}
+  .stat-label{color:var(--text-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em;}
+
+  /* SKILLS — manifest style */
+  .manifest{
+    background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:0;overflow:hidden;
+  }
+  .manifest-head{padding:12px 18px;border-bottom:1px solid var(--border);background:var(--panel-alt);
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-faint);}
+  .manifest-body{padding:24px 26px;}
+  .skill-row{margin-bottom:20px;}
+  .skill-row:last-child{margin-bottom:0;}
+  .skill-key{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent-2);margin-bottom:10px;}
+  .skill-vals{display:flex;flex-wrap:wrap;gap:9px;}
+  .pill{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);
+    background:var(--panel-alt);border:1px solid var(--border);padding:6px 12px;border-radius:20px;}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media (max-width:700px){.ach-grid{grid-template-columns:1fr;}}
+  .ach-item{display:flex;gap:12px;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--panel);}
+  .ach-icon{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:13px;flex-shrink:0;}
+  .ach-item p{color:var(--text-dim);font-size:14px;}
+  .ach-item strong{color:var(--text);}
+
+  /* EDUCATION */
+  .edu-item{padding:20px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item h3{font-size:16.5px;font-weight:600;margin-bottom:4px;}
+  .edu-item .sub{color:var(--text-dim);font-size:13.5px;}
+  .edu-score{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:14px;white-space:nowrap;}
+
+  /* CONTACT / FOOTER */
+  footer{padding:90px 0 50px;border-top:1px solid var(--border);}
+  .contact-inner{text-align:center;max-width:560px;margin:0 auto;}
+  footer h2{font-size:32px;margin-bottom:14px;}
+  footer p{color:var(--text-dim);margin-bottom:34px;font-size:15px;}
+  .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+  .foot-bottom{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-faint);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">divyanshi<span>.</span>saxena</div>
+    <ul class="nav-links">
+      <li><a href="#about"><span class="n">01</span>About</a></li>
+      <li><a href="#experience"><span class="n">02</span>Experience</a></li>
+      <li><a href="#projects"><span class="n">03</span>Projects</a></li>
+      <li><a href="#skills"><span class="n">04</span>Skills</a></li>
+      <li><a href="#contact"><span class="n">05</span>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-photo">
+        <img src="profile.png" alt="Divyanshi Saxena">
+      </div>
+      <div class="eyebrow">READY TO EXPLORE!</div>
+      <h1>Divyanshi Saxena</h1>
+      <div class="trait-bars">
+        <div class="trait-row">
+          <span class="trait-name">Conscientiousness</span>
+          <div class="trait-track"><div class="trait-fill" style="width:95%"></div></div>
+          <span class="trait-pct">95%</span>
+        </div>
+        <div class="trait-row">
+          <span class="trait-name">Extraversion</span>
+          <div class="trait-track"><div class="trait-fill" style="width:75%"></div></div>
+          <span class="trait-pct">75%</span>
+        </div>
+        <div class="trait-row">
+          <span class="trait-name">Openness</span>
+          <div class="trait-track"><div class="trait-fill" style="width:65%"></div></div>
+          <span class="trait-pct">65%</span>
+        </div>
+        <div class="trait-row">
+          <span class="trait-name">Agreeableness</span>
+          <div class="trait-track"><div class="trait-fill" style="width:65%"></div></div>
+          <span class="trait-pct">65%</span>
+        </div>
+        <div class="trait-row">
+          <span class="trait-name">Emotional stability</span>
+          <div class="trait-track"><div class="trait-fill" style="width:90%"></div></div>
+          <span class="trait-pct">90%</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="mailto:divyanshisaxena.in@gmail.com" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="stat-panel">
+      <div class="stat-eyebrow">Academic record</div>
+      <div class="stat-value" id="statValue">97.8<span class="suffix">%</span></div>
+      <div class="stat-label" id="statLabel">CBSE Class X</div>
+      <div class="stat-sub" id="statSub">2021</div>
+      <div class="stat-dots" id="statDots"></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm an undergraduate student with a passion for <strong>solving problems</strong> and <strong>uncovering insights from data</strong>. I enjoy building solutions that combine <strong>logical thinking</strong> with <strong>creativity</strong>, whether it's developing software or exploring <strong>Artificial Intelligence</strong>. Known for my <strong>strong work ethic</strong> and <strong>high conscientiousness</strong>, I approach every challenge with <strong>discipline</strong>, <strong>attention to detail</strong>, and a <strong>commitment to excellence</strong>. I'm a <strong>quick learner</strong> with a <strong>sharp analytical mindset</strong>, always eager to expand my knowledge and embrace new challenges. <strong>Passionate</strong>, <strong>ambitious</strong>, and driven by <strong>continuous growth</strong>, I aspire to build technology that creates a meaningful impact.</p>
+        
+      </div>
+      <ul class="fact-list">
+        <li><span>Based in</span><span>Noida, India</span></li>
+        <li><span>Studying</span><span>B.Tech ECE, JIIT</span></li>
+        <li><span>CGPA</span><span>8.22 / 10 (current)</span></li>
+        <li><span>Interest</span><span>Problem Solving, Data Analytics, Creativity</span></li>
+        <li><span>Email</span><span>divyanshisaxena.in@gmail.com</span></li>
+        <li><span>Phone</span><span>+91 9911085095</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Experience</h2></div>
+
+    <div class="commit">
+      <div class="commit-date mono">Aug – Oct<br>2025</div>
+      <div>
+        <div class="commit-role">Project Intern — AI &amp; Machine Learning</div>
+        <div class="commit-org">Infosys Springboard</div>
+        <div class="commit-body">Built and deployed a bike-sharing demand prediction model using weather and time-based data. Handled data cleaning, EDA, and feature engineering, then trained Random Forest and Gradient Boosting models reaching ~92% accuracy, delivering real-time forecasts via Flask API, Ngrok, and Streamlit.</div>
+      </div>
+    </div>
+
+    <div class="commit">
+      <div class="commit-date mono">Aug – Oct<br>2025</div>
+      <div>
+        <div class="commit-role">Open Source Contributor</div>
+        <div class="commit-org">GirlScript Summer of Code (GSSoC)</div>
+        <div class="commit-body">Contributed to open-source AI and automation projects — improving features, optimizing code, and collaborating with developers across the globe on shared repositories.</div>
+      </div>
+    </div>
+
+    <div class="commit">
+      <div class="commit-date mono">Aug 2023 –<br>Jan 2024</div>
+      <div>
+        <div class="commit-role">Data Analyst Intern</div>
+        <div class="commit-org">Tachyon Events &amp; Exhibitions Pvt. Ltd.</div>
+        <div class="commit-body">Analyzed and preprocessed large-scale business datasets to improve analytics reliability, and automated data tracking and reporting — cutting manual workload by 30%.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>Projects</h2></div>
+    <div class="proj-grid">
+
+      <div class="card">
+        <div class="card-top">
+          <h3>RideWise</h3>
+          <a href="https://github.com/divyanshisaxensuccessfulwoman" class="card-link mono">GitHub ↗</a>
+        </div>
+        <p>A machine-learning bike-demand forecasting system predicting hourly and daily rentals. Feature engineering on weather, season, and time data improved forecasting efficiency, with a Flask API and Streamlit dashboard delivering real-time insight.</p>
+        <div class="tag-row">
+          <span class="tag">Random Forest</span><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">Feature Engineering</span>
+        </div>
+        <div class="stat-strip">
+          <div><div class="stat-num">92%</div><div class="stat-label">Accuracy</div></div>
+          <div><div class="stat-num">30%</div><div class="stat-label">Efficiency gain</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Secure Auth System (2FA)</h3>
+          <a href="https://github.com/divyanshisaxensuccessfulwoman" class="card-link mono">GitHub ↗</a>
+        </div>
+        <p>A Flask-based authentication system with SQLite, password hashing, and OTP-based two-factor authentication. Login-attempt protection guards against brute-force attacks, wrapped in a clean HTML/CSS/JS interface.</p>
+        <div class="tag-row">
+          <span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">OTP / 2FA</span><span class="tag">Security</span>
+        </div>
+        <div class="stat-strip">
+          <div><div class="stat-num">2FA</div><div class="stat-label">OTP verified</div></div>
+          <div><div class="stat-num">0</div><div class="stat-label">Plaintext passwords</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">04</span><h2>Skills</h2></div>
+    <div class="manifest">
+      <div class="manifest-head">requirements.txt</div>
+      <div class="manifest-body">
+        <div class="skill-row">
+          <div class="skill-key"># languages</div>
+          <div class="skill-vals">
+            <span class="pill">C / C++</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">HTML</span><span class="pill">CSS</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-key"># ai_ml_and_data</div>
+          <div class="skill-vals">
+            <span class="pill">Machine Learning (Regression, SVM, Clustering)</span><span class="pill">NLP Basics</span><span class="pill">Statistical Analysis</span><span class="pill">Data Cleaning</span><span class="pill">Data Visualization</span><span class="pill">Predictive Modeling</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-key"># tools_and_platforms</div>
+          <div class="skill-vals">
+            <span class="pill">MySQL</span><span class="pill">AWS</span><span class="pill">MATLAB</span><span class="pill">Power BI</span><span class="pill">Git</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-key"># core_cs</div>
+          <div class="skill-vals">
+            <span class="pill">DSA</span><span class="pill">Computer Networks</span><span class="pill">DBMS</span><span class="pill">Operating Systems</span><span class="pill">OOP</span><span class="pill">Cyber Security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="personality">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">05</span><h2>How I'm Wired</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I ran myself through a Big Five self-assessment, and the results track pretty closely with how I actually work: <strong>disciplined first, curious close behind.</strong></p>
+        <p>The <strong>Conscientiousness</strong> score is the headline, I plan before I build, and I finish what I start even once the interesting part is over. That's shown up in everything from a 92%-accuracy model I saw through to deployment, to keeping a CGPA above 8 while juggling internships.</p>
+        <p>I lean <strong>Extraverted</strong> enough to take the lead in a room, but I don't need the room to recharge, some of my best debugging happens alone, late, with the lights off. And while I stay <strong>emotionally steady under pressure</strong>, I balance a love for new ideas with a strong pull toward routine. I'd rather test a wild idea with a solid plan than wing it.</p>
+      </div>
+      <div class="manifest">
+        <div class="manifest-head">personality.json</div>
+        <div class="manifest-body">
+          <div class="skill-row">
+            <div class="skill-key">"conscientiousness"</div>
+            <div class="skill-vals"><span class="pill">100 · organized, sees things through</span></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-key">"extraversion"</div>
+            <div class="skill-vals"><span class="pill">63 · leads when needed, works well solo</span></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-key">"openness"</div>
+            <div class="skill-vals"><span class="pill">50 · curious, but plans before it leaps</span></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-key">"agreeableness"</div>
+            <div class="skill-vals"><span class="pill">50 · fair-minded, judges case by case</span></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-key">"neuroticism"</div>
+            <div class="skill-vals"><span class="pill">25 · steady under pressure</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">06</span><h2>Achievements &amp; Certifications</h2></div>
+    <div class="ach-grid">
+      <div class="ach-item"><span class="ach-icon">◆</span><p><strong>Top 100</strong> performer, Deloitte BRIDGE AI Memory Quiz (Feb 2026)</p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p><strong>Silver Medal</strong>, National Interactive Science Olympiad (NISO)</p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p><strong>Qualified Levels 1–3</strong>, RideHack Hackathon (CICE)</p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p><strong>All-Rounder &amp; Meticulous Student Award</strong>, Amity International School</p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p>Gen AI Study Jams-24 — <strong>Google Developer Groups</strong>, NMCOE</p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p>Foundational Programming &amp; Data Science — <strong>IIT Madras</strong></p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p>Cloud Skill Challenge — <strong>Microsoft Learn Student Ambassadors</strong></p></div>
+      <div class="ach-item"><span class="ach-icon">◆</span><p>AI Job Simulation — <strong>Cognizant</strong> · Intro to AI — <strong>IBM</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">07</span><h2>Education</h2></div>
+    <div class="edu-item">
+      <div>
+        <h3>Jaypee Institute of Information Technology, Noida</h3>
+        <div class="sub">B.Tech, Electronics &amp; Communication Engineering · 2023 – 2027</div>
+      </div>
+      <div class="edu-score">CGPA 8.22</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>Amity International School</h3>
+        <div class="sub">CBSE Class XII (2023) &amp; Class X (2021) · 2009 – 2023</div>
+      </div>
+      <div class="edu-score">92.4% / 97.8%</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>JEE Mains</h3>
+        <div class="sub">All-India Rank 83,645 · 2023</div>
+      </div>
+      <div class="edu-score">92.6 %ile</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap contact-inner">
+    <h2>Let's build something.</h2>
+    <p>Open to internships and interesting collaborations. I reply fastest by email.</p>
+    <div class="contact-links">
+      <a href="mailto:divyanshisaxena.in@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://www.linkedin.com/in/divyanshi-saxena-4b39a82a4" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/divyanshisaxensuccessfulwoman" class="btn btn-ghost">GitHub</a>
+      <a href="https://www.geeksforgeeks.org/profile/divyanshiojfr?tab=activity" class="btn btn-ghost">GeeksforGeeks</a>
+    </div>
+    <div class="foot-bottom">© 2026 Divyanshi Saxena</div>
+  </div>
+</footer>
+
+<script>
+  const stats = [
+    {value:97.8, decimals:1, suffix:'%', label:'CBSE Class X', sub:'2021'},
+    {value:92.4, decimals:1, suffix:'%', label:'CBSE Class XII', sub:'2023'},
+    {value:92.6, decimals:1, suffix:'%ile', label:'JEE Mains', sub:'CRL 83,645 · 2023'},
+    {value:8.2, decimals:1, suffix:'/10', label:'College CGPA', sub:'JIIT Noida · Current'},
+  ];
+
+  const statValue = document.getElementById('statValue');
+  const statLabel = document.getElementById('statLabel');
+  const statSub = document.getElementById('statSub');
+  const statDots = document.getElementById('statDots');
+
+  stats.forEach((_, i) => {
+    const dot = document.createElement('span');
+    if(i === 0) dot.className = 'active';
+    statDots.appendChild(dot);
+  });
+
+  function countUp(el, target, decimals, suffix, duration){
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = (target * eased).toFixed(decimals);
+      el.innerHTML = current + '<span class="suffix">' + suffix + '</span>';
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  let index = 0;
+  function showStat(i){
+    const s = stats[i];
+    [statValue, statLabel, statSub].forEach(el => el.classList.add('stat-fade'));
+    setTimeout(() => {
+      statLabel.textContent = s.label;
+      statSub.textContent = s.sub;
+      [statValue, statLabel, statSub].forEach(el => el.classList.remove('stat-fade'));
+      countUp(statValue, s.value, s.decimals, s.suffix, 900);
+      Array.from(statDots.children).forEach((d, di) => d.classList.toggle('active', di === i));
+    }, 350);
+  }
+
+  countUp(statValue, stats[0].value, stats[0].decimals, stats[0].suffix, 900);
+
+  setInterval(() => {
+    index = (index + 1) % stats.length;
+    showStat(index);
+  }, 3200);
+</script>
+
+</body>
+</html>
